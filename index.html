@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>星夜欧式倒数官邸 · MAISON ÉTOILE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./css/style.css?v=20261225_angela" />
+  <!-- 本地内置 Axios，确保国内与微信内打开稳定秒加载 -->
+  <script src="./vendor/axios.min.js"></script>
+</head>
+<body>
+  <!-- 星夜背景画布 -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <!-- 金粉粒子撒花画布 -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- 主界面：直接呈现 3D 欧式建筑倒数礼盒 -->
+  <main id="app-main" class="app-main">
+    <!-- 顶部高定抬头与倒计时 -->
+    <header class="hero-header">
+      <div class="brand-line">
+        <span class="gold-dot">✦</span>
+        <span id="brand-name">MAISON ÉTOILE · 2027</span>
+        <span class="gold-dot">✦</span>
+      </div>
+      <h1 id="main-title" class="main-title">星夜欧式倒数官邸</h1>
+      <p id="main-subtitle" class="main-subtitle">7 扇立体星夜之窗 · 每天中午 12:00 准时解锁</p>
+
+      <div class="status-strip">
+        <div class="countdown-pill" id="countdown-pill">
+          <span class="pill-label" id="countdown-label">距离下一扇窗解锁（12:00）</span>
+          <div class="countdown-digits" id="countdown-digits">
+            <span><b id="cd-days">00</b><small>天</small></span>
+            <i class="sep">:</i>
+            <span><b id="cd-hours">00</b><small>时</small></span>
+            <i class="sep">:</i>
+            <span><b id="cd-mins">00</b><small>分</small></span>
+            <i class="sep">:</i>
+            <span><b id="cd-secs">00</b><small>秒</small></span>
+          </div>
+        </div>
+
+        <div class="progress-pill">
+          <div class="progress-text">
+            <span>已点亮星夜之窗</span>
+            <strong id="progress-count">0 / 7</strong>
+          </div>
+          <div class="progress-stars" id="progress-stars" aria-label="解锁进度"></div>
+        </div>
+      </div>
+
+      <div id="preview-banner" class="preview-banner is-hidden">
+        <span>✦ 预览体验模式已开启：7 扇窗户均可直接推开体验</span>
+        <button id="exit-preview-btn" type="button">恢复中午 12:00 定时解锁</button>
+      </div>
+    </header>
+
+    <!-- 核心视觉：3D 可 360° 拖动旋转的欧式星夜建筑 -->
+    <section class="mansion-section" aria-label="3D 欧式建筑倒数礼盒">
+      <p class="drag-guide-tip">✦ 按住鼠标或手指拖动可 360° 旋转建筑 · 点击任意已解锁窗户弹出惊喜 ✦</p>
+
+      <div id="mansion-stage" class="mansion-stage">
+        <div id="mansion-3d" class="mansion-3d">
+          <!-- 巴黎蒙田风法式孟莎深蓝屋顶 + 古典三角山花 + 星芒尖塔 -->
+          <div class="roof-assembly" aria-hidden="true">
+            <div class="roof-spire">
+              <span class="spire-star">✦</span>
+              <span class="spire-stem"></span>
+            </div>
+            <div class="roof-cap">
+              <span class="roof-crest">MAISON ÉTOILE · N°30</span>
+            </div>
+            <div class="roof-slope roof-front">
+              <div class="roof-balustrade"></div>
+              <div class="roof-pediment">
+                <div class="pediment-sun">✦</div>
+                <span class="pediment-year">N°30 · 2027</span>
+              </div>
+            </div>
+            <div class="roof-slope roof-back">
+              <div class="roof-balustrade"></div>
+            </div>
+            <div class="roof-slope roof-left">
+              <div class="roof-balustrade"></div>
+            </div>
+            <div class="roof-slope roof-right">
+              <div class="roof-balustrade"></div>
+            </div>
+          </div>
+
+          <!-- 象牙白石膏外墙 × 鎏金雕花 × 深蓝窗扇 主楼体 -->
+          <div class="building-body">
+            <!-- 正立面：古典齿状檐口 + 凹槽壁柱 + 7 扇深蓝烫金立体双开窗/拱门 -->
+            <div class="facade facade-front">
+              <div class="facade-cornice">
+                <span class="cornice-title">30 AVENUE ÉTOILE · PARIS</span>
+              </div>
+              <div class="dentil-strip" aria-hidden="true"></div>
+              <div class="pilaster pilaster-left" aria-hidden="true"></div>
+              <div class="pilaster pilaster-right" aria-hidden="true"></div>
+
+              <!-- 3-3-1 对称楼层窗户容器（由 JS 渲染 7 扇 3D 双开窗/拱门） -->
+              <div id="facade-floors" class="facade-floors">
+                <div class="loading-state">
+                  <div class="loading-star">✦</div>
+                  <p>正在点亮星夜建筑…</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 背面立面（象牙白高定烫金题记牌匾） -->
+            <div class="facade facade-back">
+              <div class="facade-cornice">
+                <span class="cornice-title">MAISON ÉTOILE · ARCHIVE</span>
+              </div>
+              <div class="dentil-strip" aria-hidden="true"></div>
+              <div class="back-plaque">
+                <span class="plaque-star">✦ N°30 · 2027 ✦</span>
+                <h3>星夜官邸题记</h3>
+                <p id="back-intro-quote">在奔赴新年的最后七天里，我把星光、回忆与一点点小心意，藏进了这座欧式建筑的七扇窗后。</p>
+                <div class="plaque-divider"></div>
+                <span class="plaque-dates">DEC 26 — JAN 01 · 12:00 PM</span>
+              </div>
+            </div>
+
+            <!-- 左侧立面（象牙白石墙 + 深蓝拱形装饰窗 + 金线浮雕） -->
+            <div class="facade facade-left">
+              <div class="facade-cornice"></div>
+              <div class="dentil-strip" aria-hidden="true"></div>
+              <div class="side-facade-inner">
+                <div class="side-arch-decor"></div>
+                <div class="side-arch-decor"></div>
+                <span class="side-engraving">MAISON ÉTOILE</span>
+                <div class="side-arch-decor"></div>
+              </div>
+            </div>
+
+            <!-- 右侧立面 -->
+            <div class="facade facade-right">
+              <div class="facade-cornice"></div>
+              <div class="dentil-strip" aria-hidden="true"></div>
+              <div class="side-facade-inner">
+                <div class="side-arch-decor"></div>
+                <div class="side-arch-decor"></div>
+                <span class="side-engraving">SEVEN NIGHTS</span>
+                <div class="side-arch-decor"></div>
+              </div>
+            </div>
+
+            <!-- 建筑顶面（实体封闭屋檐顶板） -->
+            <div class="facade facade-top" aria-hidden="true"></div>
+
+            <!-- 建筑底面 -->
+            <div class="facade facade-bottom">
+              <div class="bottom-stamp">
+                <span>✦</span>
+                <p>CRAFTED WITH STARLIGHT</p>
+                <small>MAISON ÉTOILE · 2027</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- 象牙白鎏金实体 3D 大理石基座 -->
+          <div class="mansion-plinth" aria-hidden="true">
+            <div class="plinth-face plinth-top"></div>
+            <div class="plinth-face plinth-front"></div>
+            <div class="plinth-face plinth-back"></div>
+            <div class="plinth-face plinth-left"></div>
+            <div class="plinth-face plinth-right"></div>
+            <div class="plinth-face plinth-bottom"></div>
+          </div>
+        </div>
+
+        <!-- 建筑下方星夜投影 -->
+        <div class="mansion-shadow" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 底部控制栏 -->
+    <footer class="control-dock">
+      <div class="dock-inner">
+        <button id="reset-view-btn" class="dock-btn" type="button" title="回正建筑视角">
+          <span class="dock-icon">⌖</span>
+          <span>回正视角</span>
+        </button>
+
+        <button id="sound-toggle-btn" class="dock-btn" type="button" title="音效开关">
+          <span class="dock-icon">♪</span>
+          <span id="sound-label">音效：开</span>
+        </button>
+
+        <button id="preview-toggle-btn" class="dock-btn" type="button" title="提前试玩全部窗户">
+          <span class="dock-icon">✧</span>
+          <span id="preview-label">预览模式</span>
+        </button>
+
+        <button id="reset-btn" class="dock-btn" type="button" title="重置开窗记录">
+          <span class="dock-icon">↺</span>
+          <span>重置体验</span>
+        </button>
+      </div>
+      <p class="time-source-note" id="time-source-note">正在校准时间…</p>
+    </footer>
+  </main>
+
+  <!-- 礼物 / 小游戏弹窗 -->
+  <div id="gift-modal" class="gift-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card" id="modal-card">
+      <button id="modal-close-btn" class="modal-close-btn" type="button" aria-label="关闭弹窗">✕</button>
+      <div class="modal-header">
+        <span class="modal-day-badge" id="modal-day-badge">DAY 01 · DEC 26</span>
+        <h2 class="modal-title" id="modal-title">星夜惊喜</h2>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- 动态渲染不同玩法内容 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 蛋糕视角抬升 → 全屏跨年烟花层 -->
+  <section id="finale-overlay" class="finale-overlay is-hidden" aria-hidden="true">
+    <canvas id="fireworks-canvas"></canvas>
+    <div class="finale-top-controls">
+      <button id="finale-replay-pan-btn" class="finale-pill-btn" type="button">↺ 重看蛋糕升空</button>
+      <button id="finale-close-btn" class="finale-pill-btn" type="button">返回星夜建筑</button>
+    </div>
+    <div class="finale-content is-waiting" id="finale-content"></div>
+  </section>
+
+  <!-- 顶部轻提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 脚本引入 -->
+  <script src="./js/sound.js?v=20261225_2"></script>
+  <script src="./js/games.js?v=20261225_2"></script>
+  <script src="./js/app.js?v=20261225_2"></script>
+</body>
+</html>

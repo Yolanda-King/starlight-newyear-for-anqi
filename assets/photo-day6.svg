@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09142c"/>
+      <stop offset="50%" stop-color="#172c59"/>
+      <stop offset="100%" stop-color="#0e1b38"/>
+    </linearGradient>
+    <radialGradient id="burst1" cx="35%" cy="32%" r="28%">
+      <stop offset="0%" stop-color="#fff4cf" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#e4b95b" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#09142c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="burst2" cx="72%" cy="42%" r="25%">
+      <stop offset="0%" stop-color="#ffd9c4" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#d4af37" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#09142c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg6)"/>
+  <rect width="600" height="600" fill="url(#burst1)"/>
+  <rect width="600" height="600" fill="url(#burst2)"/>
+  <!-- Elegant geometric firework 1 -->
+  <g transform="translate(210 195)" stroke="#f5d996" stroke-linecap="round">
+    <line x1="0" y1="-78" x2="0" y2="-22" stroke-width="2.4"/>
+    <line x1="0" y1="22" x2="0" y2="78" stroke-width="2.4"/>
+    <line x1="-78" y1="0" x2="-22" y2="0" stroke-width="2.4"/>
+    <line x1="22" y1="0" x2="78" y2="0" stroke-width="2.4"/>
+    <line x1="-55" y1="-55" x2="-16" y2="-16" stroke-width="2"/>
+    <line x1="16" y1="16" x2="55" y2="55" stroke-width="2"/>
+    <line x1="55" y1="-55" x2="16" y2="-16" stroke-width="2"/>
+    <line x1="-16" y1="16" x2="-55" y2="55" stroke-width="2"/>
+    <circle cx="0" cy="0" r="6" fill="#fff3ce" stroke="none"/>
+  </g>
+  <!-- Elegant geometric firework 2 -->
+  <g transform="translate(430 250)" stroke="#f1c77a" stroke-linecap="round" opacity="0.88">
+    <line x1="0" y1="-56" x2="0" y2="-16" stroke-width="2"/>
+    <line x1="0" y1="16" x2="0" y2="56" stroke-width="2"/>
+    <line x1="-56" y1="0" x2="-16" y2="0" stroke-width="2"/>
+    <line x1="16" y1="0" x2="56" y2="0" stroke-width="2"/>
+    <line x1="-40" y1="-40" x2="-12" y2="-12" stroke-width="1.6"/>
+    <line x1="12" y1="12" x2="40" y2="40" stroke-width="1.6"/>
+    <line x1="40" y1="-40" x2="12" y2="-12" stroke-width="1.6"/>
+    <line x1="-12" y1="12" x2="-40" y2="40" stroke-width="1.6"/>
+    <circle cx="0" cy="0" r="4.5" fill="#fff0c9" stroke="none"/>
+  </g>
+  <!-- Champagne glasses clinking silhouette -->
+  <g stroke="#f0d188" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M242 420 L264 360 L292 370 L270 430 Q256 445 242 420 Z"/>
+    <line x1="252" y1="436" x2="236" y2="486"/>
+    <line x1="220" y1="482" x2="252" y2="492"/>
+    <path d="M358 420 L336 360 L308 370 L330 430 Q344 445 358 420 Z"/>
+    <line x1="348" y1="436" x2="364" y2="486"/>
+    <line x1="348" y1="492" x2="380" y2="482"/>
+  </g>
+  <!-- Sparkles above clink -->
+  <g fill="#f9e6b3">
+    <path d="M300 320 L303 332 L315 335 L303 338 L300 350 L297 338 L285 335 L297 332 Z"/>
+    <circle cx="275" cy="312" r="2.2"/>
+    <circle cx="327" cy="316" r="2"/>
+    <circle cx="300" cy="296" r="1.8"/>
+  </g>
+  <!-- Gold ornament border -->
+  <rect x="28" y="28" width="544" height="544" fill="none" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.2"/>
+  <text x="300" y="544" text-anchor="middle" fill="#edd18b" font-family="Georgia, serif" font-size="18" letter-spacing="6">NEW YEAR'S EVE · 2026</text>
+</svg>
